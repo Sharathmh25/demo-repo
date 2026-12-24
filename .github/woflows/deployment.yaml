@@ -1,0 +1,24 @@
+name: django-ci-cd-pipeline
+on:
+  push:
+    branches:
+      - master
+jobs:
+build-test:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: 3.8
+    - name: Install dependencies
+      run: |
+      
+        pip install django
+
+    - name: Run tests
+      run: |
+        python manage.py test
